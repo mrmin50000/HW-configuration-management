@@ -36,10 +36,17 @@ while True:
 
     if command == "exit":
         exit()
-    elif command[:3] == "cd ":
-        cd(command[3:])
-    elif command == "ls":
-        ls()
+
+    elif command[:3] == "cd " or command == "cd":
+        if  len(command) > 3 and command[3] == '$':
+            print(f'{command[:3]}{parse(command[3:])}')
+        else:
+            print(command)
+    elif command == "ls" or command[:3] == "ls ":
+        if len(command) > 3 and command[3] == '$':
+            print(f'{command[:3]}{parse(command[3:])}')
+        else:
+            print(command)
     elif command == "":
         continue
     elif command[:4] == "echo":
